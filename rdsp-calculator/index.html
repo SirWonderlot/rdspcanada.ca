@@ -94,7 +94,7 @@
         <h2>About you</h2>
         <div class="rc-field" id="f-age">
           <label for="age">Current age</label>
-          <input id="age" type="number" inputmode="numeric" min="0" max="59" value="30">
+          <input id="age" type="number" inputmode="numeric" min="0" max="59">
           <p class="rc-err"></p>
         </div>
         <div class="rc-field" id="f-opened">
@@ -122,7 +122,7 @@
         <h2>Contributions</h2>
         <div class="rc-field" id="f-contrib">
           <label for="contrib">Yearly contribution</label>
-          <div class="rc-money"><input id="contrib" type="text" inputmode="numeric" value="1,500"></div>
+          <div class="rc-money"><input id="contrib" type="text" inputmode="numeric" placeholder="0"></div>
           <small>$1,500 a year gets the full $3,500 grant when income is $117,045 or less.</small>
         </div>
         <div class="rc-field" id="f-until">
@@ -234,8 +234,15 @@
     ['rb', 'ra'].forEach(function (id) {
       $(id).innerHTML = rates.map(function (r) { return '<option value="' + r[0] + '">' + r[1] + '</option>'; }).join('');
     });
-    $('rb').value = '0.05'; $('ra').value = '0.03';
-    $('opened').value = NOW;
+    // Every visit starts with the person's own details empty (the browser would otherwise refill
+    // them on a refresh). Contribute until 49, growth 5% and 3%, and payments at 60 stay as defaults.
+    var BLANK = ['age', 'opened', 'dtc', 'fam', 'own', 'contrib'];
+    function reset() {
+      BLANK.forEach(function (id) { $(id).value = ''; });
+      $('until').value = '49'; $('start').value = '60';
+      $('rb').value = '0.05'; $('ra').value = '0.03';
+    }
+    reset();
 
     function bondFor(income) {
       if (income <= L.bondFull) return L.bondYear;
@@ -354,8 +361,11 @@
       };
       var ok = true;
       ['f-age', 'f-opened', 'f-dtc', 'f-until', 'f-start'].forEach(function (id) { setErr(id, ''); });
-      if (i.age == null || i.age < 0 || i.age > 59) { setErr('f-age', 'Enter an age from 0 to 59.'); ok = false; }
-      if (i.opened == null || i.opened < L.firstYear) { setErr('f-opened', 'The RDSP started in 2008.'); ok = false; }
+      // Nothing to work out until the age and the year the plan is opened are filled in (no error for an empty field).
+      if (i.age == null || i.opened == null) ok = false;
+      if (i.age != null && (i.age < 0 || i.age > 59)) { setErr('f-age', 'Enter an age from 0 to 59.'); ok = false; }
+      if (i.opened == null) { /* not filled in yet */ }
+      else if (i.opened < L.firstYear) { setErr('f-opened', 'The RDSP started in 2008.'); ok = false; }
       else if (i.age != null && i.age + (i.opened - NOW) > L.lastContribAge) { setErr('f-opened', 'An RDSP must be opened by the end of the year you turn 59.'); ok = false; }
       else if (i.age != null && i.opened < NOW - i.age) { setErr('f-opened', 'That is before you were born.'); ok = false; }
       if (i.dtc != null && i.opened != null && i.dtc > i.opened) i.dtc = i.opened;
@@ -372,9 +382,19 @@
         return '<div class="row' + (r[2] ? ' total' : '') + '"><dt>' + r[0] + '</dt><dd>' + r[1] + '</dd></div>';
       }).join('');
     }
+    // Before the age and year opened are filled in: empty results.
+    function blank() {
+      ['t-gov', 't-val', 't-pay'].forEach(function (id) { $(id).textContent = '$0'; });
+      ['t-gov-s', 't-val-s', 't-pay-s'].forEach(function (id) { $(id).textContent = ''; });
+      $('t-val-k').textContent = 'Plan value at age ' + (int($('start')) || 60);
+      $('note').hidden = true; $('l-gov').innerHTML = ''; $('l-plan').innerHTML = '';
+      $('table').innerHTML = ''; $('key').innerHTML = '';
+      $('plot').querySelectorAll('svg').forEach(function (el) { el.remove(); }); lastP = null;
+      $('f-fam').hidden = false; $('f-own').hidden = false;
+    }
     function render() {
       var i = read();
-      if (!i) return;
+      if (!i) { if (int($('age')) == null || int($('opened')) == null) blank(); return; }
       var p = project(i);
 
       // Only ask for the parents' income when some grant or bond year falls at 18 or under.
@@ -516,6 +536,8 @@
     var rz; window.addEventListener('resize', function () { clearTimeout(rz); rz = setTimeout(function () { if (lastP) chart(lastP); }, 100); });
     window.rdspProject = project; // for testing
     render();
+    // Coming back with the Back button can also bring old numbers back: start empty again.
+    window.addEventListener('pageshow', function (e) { if (e.persisted) { reset(); render(); } });
   })();
   </script>
 </body>
