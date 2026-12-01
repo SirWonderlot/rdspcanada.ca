@@ -67,15 +67,16 @@
         <li><span class="go-ico"><svg width="14" height="14" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="#fff" stroke-width="3"/></svg></span>Applying referral code START49</li>
         <li><span class="go-ico"><svg width="14" height="14" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="#fff" stroke-width="3"/></svg></span>Reduced fee of $49 applied</li>
       </ul>
-      <noscript><p class="go-now"><a href="https://dtcc.ca/apply/?code=START49">Continue to the application</a></p></noscript>
+      <noscript><p class="go-now"><a href="https://dtcc.ca/start/">Continue to the application</a></p></noscript>
     </div>
   </main>
   <script>
-    // Each step finishes in turn over about 5.5 seconds, then the application opens
-    // with the referral code already applied. START49 (not RDSP49): the client pays and the
-    // application goes to Todd, who sends it within 48 to 72 hours; no download for the client.
+    // Each step finishes in turn over about 5.5 seconds, then dtcc.ca/start/ opens: the page
+    // that explains the service, whose Start your application buttons carry the START49 code
+    // (not RDSP49): the client pays and the application goes to Todd, who sends it within
+    // 48 to 72 hours; no download for the client.
     (function () {
-      var URL = 'https://dtcc.ca/apply/?code=START49';
+      var URL = 'https://dtcc.ca/start/';
       var steps = document.querySelectorAll('.go-steps li');
       [1600, 3300, 4900].forEach(function (ms, i) {
         setTimeout(function () {
