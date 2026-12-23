@@ -34,6 +34,10 @@ html { -webkit-text-size-adjust: 100%; }
 
 body {
   margin: 0;
+  /* The footer sits at the bottom of the window on short pages (main grows to fill the space). */
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
   background: var(--bg);
   color: var(--text);
   font-family: var(--font);
@@ -223,7 +227,8 @@ li { margin-bottom: .35em; }
 
 /* ---------- Sections ---------- */
 
-main { display: block; }
+main { display: block; flex: 1 0 auto; }
+body > * { flex-shrink: 0; }
 
 .section { padding: 3rem 0; }
 .section + .section { border-top: 1px solid var(--line); }
@@ -419,7 +424,7 @@ main { display: block; }
 /* Contact */
 .contact-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
   gap: 1.25rem;
   margin: 1.5rem 0;
   max-width: 900px;
