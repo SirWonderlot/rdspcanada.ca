@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Apply for the DTC | RDSP Canada</title>
-  <meta name="description" content="Apply for the Disability Tax Credit (DTC): what qualifying would mean in your situation, and a DTC Application Review session with a Benefits Specialist.">
+  <title>The Disability Tax Credit | RDSP Canada</title>
+  <meta name="description" content="The Disability Tax Credit (DTC): what qualifying can mean, whether you should apply, and a DTC Application Review session with a Benefits Specialist.">
   <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png?v=3">
   <link rel="apple-touch-icon" href="../assets/favicon-256.png?v=3">
   <link rel="stylesheet" href="../assets/style.css?v=19">
@@ -30,27 +30,216 @@
   </script>
 
   <style>
-    .apply-title { margin: 0; }
-    .apply-rule { width: 96px; height: 5px; background: var(--accent); border-radius: 2px; margin: .9rem 0 1.4rem; }
-    .apply-wrap p { font-size: 1.1rem; max-width: 46rem; }
-    .apply-wrap h2 { font-size: 1.3rem; color: var(--ink); margin: 2rem 0 .6rem; }
-    /* What qualifying means for you: one row per benefit, in the body text style. */
-    .gets { list-style: none; padding: 0; margin: .4rem 0 0; max-width: 46rem; border: 1px solid var(--line); border-radius: 12px; background: #fff; }
-    .gets li { display: grid; grid-template-columns: 1fr auto; gap: 1rem; margin: 0; padding: .85rem 1.1rem; border-top: 1px solid var(--line); font-size: 1.05rem; }
-    .gets li:first-child { border-top: 0; }
-    .gets li > span:first-child { color: var(--ink); }
-    .gets li > span:last-child { text-align: right; color: var(--muted); }
-    .gets .amt { color: #1c2630; }
-    .gets li[hidden] { display: none; }
-    .apply-wrap strong { font-weight: 600; }
-    .call-list { list-style: none; padding: 0; margin: .4rem 0 0; max-width: 46rem; }
-    .call-list li { position: relative; padding-left: 2rem; margin: 0 0 .7rem; font-size: 1.05rem; }
-    .call-list li::before { content: ""; position: absolute; left: 0; top: .2rem; width: 1.25rem; height: 1.25rem; border-radius: 50%; background: #e3f1e8 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M4 10.5l4 4 8-9' fill='none' stroke='%232e7d4f' stroke-width='3'/%3E%3C/svg%3E") center / 70% no-repeat; }
-    .apply-go { margin-top: 1.6rem; }
-    @media (max-width: 640px) {
-      .gets li { grid-template-columns: 1fr; gap: .15rem; }
-      .gets li > span:last-child { text-align: left; color: var(--muted); }
+    /* Learning Bonds form styles this site does not have (the same form as the Advantage Plus page) */
+.quiz-box { max-width: var(--prose); background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: .25rem 1.4rem 1.4rem; margin: 1rem 0 1.5rem; }
+.quiz-q { padding: 1.1rem 0; border-bottom: 1px solid var(--line); }
+.quiz-q[hidden] { display: none; }
+.quiz-q label, .quiz-q .q { display: block; margin: 0 0 .7rem; color: var(--ink); }
+.quiz-q strong { font-weight: 600; }
+.quiz-q .hint { margin: -.4rem 0 .7rem; font-size: 1rem; color: var(--muted); }
+.quiz-options { display: flex; gap: .6rem; }
+.quiz-opt { font: inherit; min-width: 96px; min-height: 46px; padding: .5rem 1.2rem; border-radius: 10px; border: 2px solid var(--link); background: #fff; color: var(--link); cursor: pointer; }
+.quiz-opt:hover { background: var(--note-bg); }
+.quiz-opt[aria-pressed="true"] { background: var(--link); color: #fff; }
+.select { font: inherit; font-size: 1.05rem; min-height: 46px; padding: .55rem .75rem; border: 1px solid #b8c3ce; border-radius: 8px; background: #fff; color: var(--ink); width: 100%; max-width: 360px; }
+.select:focus { outline: 3px solid var(--note-line); outline-offset: 1px; border-color: var(--link); }
+.quiz-actions { margin-top: 1.25rem; }
+.quiz-q.missing { background: var(--fail-bg); border: 1px solid #e39a91; border-radius: var(--radius); padding: 1.1rem .6rem; margin: .5rem -.6rem; }
+.ap-list { margin: -.25rem 0 1rem; padding-left: 1.3rem; }
+.ap-list li { margin: .2rem 0; }
+.kid-result + .kid-result { margin-top: 1.75rem; padding-top: 1.75rem; border-top: 1px solid var(--line); }
+.kid-result h3 { margin: 0 0 .25rem; }
+.kid-result .kid-line { margin: 0 0 1.25rem; }
+@media (max-width: 640px) {
+.quiz-box { padding: .25rem 1rem 1rem; }
+.quiz-options .quiz-opt { flex: 1 1 0; }
+.select { max-width: none; }
+}
+    /* Advantage Plus landing page (mock-up, Todd's wording 2026-12-17). Grey and white alternate, starting grey. */
+    .ap-page .section.process > .wrap { text-align: center; }
+    .ap-first { margin-top: 12px; }
+    .ap-first h1 { color: var(--link); font-weight: 400; margin: 0 0 .6rem; }
+    .ap-sub { font-size: 1.25rem; line-height: 1.35; color: var(--accent); margin: 0 auto 1.6rem; max-width: var(--prose); }
+    .ap-page h2 { margin: 0 0 1rem; }
+    .ap-text { max-width: var(--prose); margin: 0 auto; text-align: left; }
+    .ap-text p { margin: 0 0 .9rem; }
+    .ap-text p:last-child { margin-bottom: 0; }
+    .ap-page .facts { margin: 1.25rem auto 0; text-align: left; }
+    .ap-page .facts b { color: var(--link); font-weight: 600; }
+    .ap-list { max-width: var(--prose); margin: 1rem auto; padding-left: 1.3rem; text-align: left; }
+    .ap-list li { margin: .35rem 0; }
+    .ap-stages { list-style: none; padding: 0; margin: 1.5rem auto 0; max-width: var(--prose); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; text-align: left; }
+    .ap-stages li { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 1.2rem 1.1rem 1.3rem; }
+    .ap-stages h3 { display: flex; align-items: center; gap: .55rem; margin: 0 0 .6rem; font-size: 1.1rem; font-weight: 600; color: var(--accent); }
+    .ap-stages p { margin: 0; line-height: 1.45; }
+    .ap-ico { flex: none; width: 2.3rem; height: 2.3rem; border-radius: 50%; background: #dbe7f6; color: #1a4d8f; display: inline-flex; align-items: center; justify-content: center; }
+    .ap-ico svg { width: 1.25rem; height: 1.25rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    /* The example: $1.50, $2 or $3 a day for a 4-year-old */
+    .ap-ex { max-width: var(--prose); margin: 2rem auto 0; text-align: left; border: 1px solid var(--line); border-radius: var(--radius); padding: 1.3rem 1.4rem 1.2rem; background: #fff; }
+    .ap-ex h3 { margin: 0 0 .2rem; font-size: 1.1rem; font-weight: 600; color: var(--ink); }
+    .ap-ex .ap-ex-who { margin: 0 0 1rem; color: var(--muted); }
+    .ap-tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem; margin: 0 0 1.2rem; }
+    .ap-tile { background: #f4f4f4; border-radius: 10px; padding: .8rem .9rem; }
+    .ap-tile .k { font-size: .9rem; color: var(--muted); margin: 0 0 .2rem; }
+    .ap-tile .v { font-size: 1.6rem; font-weight: 600; color: var(--ink); line-height: 1.2; }
+    .ap-tile .s { font-size: .9rem; color: var(--muted); margin: .2rem 0 0; }
+    .ap-legend { display: flex; gap: 1.2rem; flex-wrap: wrap; margin: 0 0 .4rem; font-size: .95rem; color: var(--text); }
+    .ap-legend span { display: inline-flex; align-items: center; gap: .4rem; }
+    .ap-legend i { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+    .ap-legend i.line { height: 0; width: 18px; border-top: 2px dashed #6b7785; border-radius: 0; }
+    .ap-chart { position: relative; }
+    .ap-chart svg { display: block; width: 100%; height: auto; overflow: visible; }
+    .ap-chart text { font-family: inherit; }
+    .ap-tip { position: absolute; pointer-events: none; background: #fff; border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 4px 14px rgba(0,0,0,.08); padding: .5rem .7rem; font-size: .9rem; color: var(--ink); white-space: nowrap; transform: translate(-50%, -100%); }
+    .ap-tip[hidden] { display: none; }
+    .ap-tip b { display: block; margin-bottom: .15rem; }
+    .ap-tip i { display: inline-block; width: 9px; height: 9px; border-radius: 2px; margin-right: .35rem; }
+    .ap-pick { display: flex; justify-content: center; gap: .5rem; flex-wrap: wrap; margin: 1rem 0 0; }
+    .ap-pick button { font: inherit; font-size: .95rem; padding: .45rem 1rem; border-radius: 999px; border: 1px solid #c9dbf1; background: #fff; color: #1a4d8f; cursor: pointer; }
+    .ap-pick button:hover { background: #f0f5fb; }
+    .ap-pick-hint { margin: 1rem 0 0; text-align: center; font-size: .95rem; color: var(--muted); }
+    .ap-pick-hint + .ap-pick { margin-top: .5rem; }
+    @media (max-width: 480px) { .ap-pick { flex-wrap: nowrap; gap: .35rem; } .ap-pick button { font-size: .85rem; padding: .4rem .6rem; white-space: nowrap; } }
+    .ap-pick button[aria-pressed="true"] { background: #dbe7f6; border-color: #dbe7f6; font-weight: 600; }
+    .ap-ex .ap-fine { margin: .8rem 0 0; font-size: .9rem; color: var(--muted); }
+    .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    @media (max-width: 900px) { .ap-stages { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 640px) { .ap-first { margin-top: 0; } }
+    @media (max-width: 600px) {
+      .ap-page .btn-wide { min-width: 0; width: 100%; white-space: normal; text-align: center; }
+      .ap-stages, .ap-tiles { grid-template-columns: 1fr; }
+      .ap-ex { padding: 1.1rem 1rem 1rem; }
     }
+    .text-in { font: inherit; font-size: 1.05rem; min-height: 46px; padding: .55rem .7rem; border: 1px solid #b8c3ce; border-radius: 8px; color: var(--ink); width: 100%; max-width: 360px; box-sizing: border-box; }
+    .text-in:focus { outline: 3px solid var(--note-line); outline-offset: 1px; border-color: var(--link); }
+    .field + .field { margin-top: .9rem; }
+    .field label { margin-bottom: .4rem; }
+    .child-head, .child-row { display: grid; grid-template-columns: minmax(0, 1fr) 128px; gap: .5rem; align-items: center; }
+    .child-head { margin: 0 0 .35rem; }
+    .child-head span { font-size: .9rem; color: var(--muted); }
+    .child-row + .child-row { margin-top: .5rem; }
+    .child-row .text-in, .child-row .select { max-width: none; }
+    .x-example { background: #f5f5f7; border-radius: 10px; padding: .85rem 1rem; margin: 0 0 .9rem; color: var(--ink); }
+    .example .ex-label { color: var(--accent); margin-bottom: .35rem; }
+    .ex-row { display: flex; justify-content: space-between; gap: 1rem; padding: .45rem 0; }
+    .ex-row + .ex-row { border-top: 1px solid #dfe3e8; }
+    .example p { margin: 0; }
+    .sec-title { font: inherit; font-weight: 600; letter-spacing: normal; color: var(--accent); margin: 0 0 .35rem; }
+    .lines p { margin: 0; }
+    .lines p + p { margin-top: .5rem; }
+    /* Opens under Continue, on the same page */
+    .next { display: grid; grid-template-rows: 0fr; visibility: hidden; scroll-margin-top: .5rem; color: var(--ink); }
+    .next.open { grid-template-rows: 1fr; visibility: visible; }
+    .next-in { overflow: hidden; min-height: 0; }
+    .next-body { margin-top: 1.4rem; padding-top: 1.25rem; border-top: 1px solid var(--line); }
+    #next-title:focus { outline: none; }
+    .why-lead { margin: 0 0 .5rem; }
+    .why { margin: 0 0 1.5rem; }
+    .send-error { color: var(--accent); margin: .75rem 0 0; }
+    /* Required fields left empty: red border, like the GAP enrolment form */
+    .quiz-q.missing { background: var(--fail-bg); border: 1px solid #e39a91; border-radius: var(--radius); padding: 1.1rem .6rem; margin: .5rem -.6rem; }
+    .select.bad, .text-in.bad, .quiz-options.bad .quiz-opt { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+    .field-err { color: var(--accent); font-size: .95rem; margin: .35rem 0 0; }
+    .req-error { margin: 0 0 1rem; padding: .8rem 1rem; background: var(--fail-bg); border: 1px solid var(--fail-line); border-radius: var(--radius); color: var(--accent); }
+    .el-out { padding-top: 1.5rem; outline: none; }
+    .el-out .eyebrow { display: block; margin-bottom: .35rem; }
+    .el-out .kid-result + .kid-result { margin-top: 1.5rem; }
+    .example { background: #f5f5f7; border-radius: 10px; padding: .85rem 1rem; margin: 0 0 .9rem; color: var(--ink); }
+    .example .ex-label { color: var(--accent); margin-bottom: .35rem; }
+    .example p { margin: 0; }
+    .el-out .kid-result .example { margin: .75rem 0 0; }
+    .el-out .ap-fine { margin: 1rem 0 0; }
+    .el-out .kid-line { margin: .3rem 0 0; color: var(--ink); }
+    .el-out .el-end-p { margin: 1.25rem 0 1rem; }
+    .ap-info-body { margin-top: 1.5rem; padding-top: 1.25rem; border-top: 1px solid var(--line); }
+    .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+    /* Booking calendar (our own, in place of Calendly) */
+    .bk [hidden] { display: none !important; }
+    .bk { scroll-margin-top: .5rem; margin: 1.25rem 0 0; border: 1px solid var(--line); border-radius: var(--radius); background: #fff; }
+    .bk-main { display: grid; grid-template-columns: minmax(0, 1fr) 250px; gap: 1.5rem; padding: 1.2rem 1.3rem 1.3rem; }
+    .bk-month { display: flex; align-items: center; justify-content: space-between; margin: 0 0 .6rem; }
+    .bk-month h3 { margin: 0; font-size: 1.15rem; font-weight: 600; color: var(--ink); }
+    .bk-nav { width: 40px; height: 40px; border-radius: 50%; border: 0; background: var(--note-bg); color: var(--link); font: inherit; font-size: 1.4rem; line-height: 1; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+    .bk-nav:hover { background: #dce8f7; }
+    .bk-nav[disabled] { background: none; color: #b8c3ce; cursor: default; }
+    .bk-week, .bk-days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: .3rem; text-align: center; }
+    .bk-week span { font-size: .8rem; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; padding: .2rem 0; }
+    .bk-day { position: relative; justify-self: center; width: 100%; max-width: 48px; aspect-ratio: 1; border-radius: 50%; display: flex; align-items: center; justify-content: center; font: inherit; font-size: 1rem; color: #9aa5b1; border: 0; background: none; padding: 0; }
+    button.bk-day { background: var(--note-bg); color: var(--link); font-weight: 700; cursor: pointer; }
+    button.bk-day:hover { background: #dce8f7; }
+    button.bk-day[aria-pressed="true"] { background: var(--link); color: #fff; }
+    .bk-day.today::after { content: ""; position: absolute; bottom: 6px; left: 50%; width: 5px; height: 5px; margin-left: -2.5px; border-radius: 50%; background: currentColor; }
+    .bk-tz { margin: 1rem 0 0; }
+    .bk-tz label { display: block; font-size: 1rem; color: var(--muted); margin: 0 0 .3rem; }
+    .bk-tz .select { max-width: 320px; }
+    .bk-times h3 { margin: .35rem 0 .15rem; font-size: 1.1rem; font-weight: 600; color: var(--ink); }
+    .bk-sub { margin: 0 0 .8rem; font-size: 1rem; color: var(--muted); }
+    .bk-list { display: grid; gap: .5rem; max-height: 392px; overflow-y: auto; padding: 14px; margin: -12px; }
+    .bk-row { display: grid; grid-template-columns: 1fr; gap: .4rem; }
+    .bk-row.on { grid-template-columns: 1fr 1fr; }
+    .bk-time, .bk-go { font: inherit; font-size: 1.05rem; min-height: 48px; border-radius: 10px; cursor: pointer; }
+    .bk-time { border: 2px solid var(--link); background: #fff; color: var(--link); font-weight: 600; }
+    .bk-time:hover { background: var(--note-bg); }
+    .bk-row.on .bk-time { background: var(--muted); border-color: var(--muted); color: #fff; }
+    .bk-go { border: 0; background: #dbe7f6; color: #1a4d8f; font-weight: 400; }
+    .bk-go:hover { background: #c9dbf1; color: #0f3466; }
+    /* Confirm must not be missed (Todd 2026-12-22): a pulsing blue ring until it is pressed */
+    .bk-go { border: 2px solid #1a4d8f; font-weight: 600; animation: bkPulse 1.4s ease-out infinite; }
+    .bk-go[disabled] { animation: none; }
+    @keyframes bkPulse { 0% { box-shadow: 0 0 0 0 rgba(26,77,143,.6); } 70% { box-shadow: 0 0 0 12px rgba(26,77,143,0); } 100% { box-shadow: 0 0 0 0 rgba(26,77,143,0); } }
+    @media (prefers-reduced-motion: reduce) { .bk-go { animation: none; box-shadow: 0 0 0 4px rgba(26,77,143,.35); } }
+    .bk-empty { margin: 0; color: var(--muted); font-size: 1rem; }
+    .bk-done { padding: 1.6rem 1.4rem 1.5rem; text-align: center; }
+    .bk-done:focus { outline: none; }
+    .bk-check { width: 56px; height: 56px; border-radius: 50%; background: var(--pass-bg); color: #1f7a45; display: flex; align-items: center; justify-content: center; margin: 0 auto .8rem; }
+    .bk-done h3 { margin: 0 0 .2rem; font-size: 1.3rem; color: var(--ink); }
+    .bk-done .bk-what { margin: 0 auto 1rem; color: var(--accent); }
+    .bk-facts { list-style: none; padding: .9rem 1rem; margin: 0 auto 1rem; max-width: 420px; background: var(--surface); border-radius: var(--radius); text-align: left; }
+    .bk-facts li { display: flex; gap: .7rem; align-items: center; padding: .25rem 0; color: var(--ink); }
+    .bk-facts svg { flex: none; color: var(--link); }
+    .bk-done p { max-width: 420px; margin: 0 auto .9rem; }
+    .bk-done .bk-sent { text-align: left; }
+    .bk-again { font: inherit; background: none; border: 0; color: var(--link); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; padding: .3rem; }
+    .bk-done .bk-home { margin-top: 1.4rem; }
+    @media (max-width: 700px) and (prefers-reduced-motion: no-preference) { .bk-acc { transition: grid-template-rows .45s ease, visibility .45s, margin-top .45s; } }
+    @media (max-width: 700px) {
+      .bk-main { grid-template-columns: 1fr; gap: 1.1rem; padding: 1rem .9rem 1.1rem; }
+      .bk-list { grid-template-columns: 1fr 1fr; max-height: none; overflow: visible; }
+      .bk-acc { display: grid; grid-template-rows: 0fr; visibility: hidden; margin-top: -1.1rem; }
+      .bk-acc.open { grid-template-rows: 1fr; visibility: visible; margin-top: 0; }
+      .bk-acc > .bk-times { overflow: hidden; min-height: 0; }
+      .bk-row.on { grid-column: 1 / -1; }
+    }
+    @media (prefers-reduced-motion: no-preference) { .next { transition: grid-template-rows .45s ease, visibility .45s; } }
+    /* Schedule panel: opens under the button (same form and calendar as the CESP application) */
+    .ap-book { max-width: var(--prose); margin: 0 auto; text-align: left; }
+    .ap-book .quiz-box { margin: 1.5rem 0 0; }
+    .ap-book .book-lead { margin: 1.1rem 0 0; }
+
+    /* DTC page: the eligibility check, their details, and our own booking calendar (2026-12-23, in place of Calendly) */
+    :root { --fail-bg: #fdf0ee; --pass-bg: #e3f2e8; }
+    .no-time-link { background: none; border: 0; padding: 4px 0; color: var(--link); font: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; text-align: left; }
+    .nt-form, .nt-done { max-width: 46rem; margin: .4rem 0 1rem; padding: 1.1rem 1.2rem; border: 1px solid var(--line); border-radius: var(--radius); background: #fff; }
+    .nt-form[hidden], .nt-done[hidden], .no-time[hidden] { display: none; }
+    .nt-form .field + .field { margin-top: .9rem; }
+    .nt-form label { display: block; font-weight: 600; margin: 0 0 .4rem; color: var(--ink); }
+    .nt-tz { color: var(--muted); margin: .7rem 0; }
+    .nt-done h3 { margin: 0 0 .4rem; color: var(--ink); }
+    .nt-done:focus { outline: none; }
+    .quiz-actions[hidden] { display: none; }
+    .hp { position: absolute !important; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+    .bk { max-width: 46rem; }
+    /* Ice-blue buttons, as on the CESP and Advantage Plus pages (this site's buttons are dark blue elsewhere). */
+    .ap-page main .btn, #dtc-how-body .btn, .bk-home .btn { background: #dbe7f6; color: #1a4d8f; font-weight: 400; border: 0; box-shadow: none; cursor: pointer; }
+    .ap-page main .btn:hover, #dtc-how-body .btn:hover { background: #c9dbf1; color: #0f3466; }
+    .ap-page main .btn[disabled], #dtc-how-body .btn[disabled] { background: var(--surface-2); color: var(--muted); cursor: not-allowed; }
+    .bk-home .btn:hover { background: #c9dbf1; color: #0f3466; }
+
+    /* The page layout of the Advantage Plus page (learningbonds.ca), in this page's main area only:
+       grey and white bands, the wider text column. The header and footer stay as on the rest of the site. */
+    .ap-page main { --prose: 920px; --note-line: #c9daf0; line-height: 1.5; }
+    .ap-page main .section.process > .wrap { background: #f4f4f4; }
+    @media (min-width: 641px) { .ap-page main > section.process:last-child { margin-bottom: 30px; } }
   </style>
   <script>
     window.assessmentParams = location.search;
@@ -75,7 +264,7 @@
   /></noscript>
   <!-- End Meta Pixel Code -->
 </head>
-<body>
+<body class="home ap-page">
   <a class="skip-link" href="#main">Skip to main content</a>
 
   <header class="site-header">
@@ -96,31 +285,178 @@
   </header>
 
   <main id="main">
-    <section class="section">
-      <div class="wrap apply-wrap">
-        <h1 class="apply-title">Apply for the DTC</h1>
-        <div class="apply-rule" aria-hidden="true"></div>
-        <p>Because qualifying for the <strong>Disability Tax Credit</strong> is so important for persons living with long-term medical conditions, RDSP Canada has Benefits Specialists who will assist you with applying.</p>
+    <section class="section process ap-first">
+      <div class="wrap">
+        <h1>The Disability Tax Credit</h1>
+        <div class="ap-text">
+          <p>The Disability Tax Credit (DTC) is a non-refundable tax credit that helps people with disabilities, or their supporting family members, reduce the income tax they may have to pay. Being non-refundable, it can lower the tax you owe, but it will not provide money back on its own. Being approved also opens the door to other programs.</p>
+          <p>The DTC is often the first step. Being approved is required for the Canada Disability Benefit and the Registered Disability Savings Plan, among others.</p>
+          <p>Because qualifying for the <strong>Disability Tax Credit</strong> is so important for persons living with long-term medical conditions, RDSP Canada has Benefits Specialists who will assist you with applying.</p>
+        </div>
+      </div>
+    </section>
 
+    <section class="home-band">
+      <div class="home-band-inner">
         <h2 id="gets-h">What qualifying can mean</h2>
-        <p id="gets-intro">After qualifying for the <strong>Disability Tax Credit</strong>, you may be eligible to receive each of the following:</p>
-        <ul class="gets" id="gets">
-          <li data-needs="age"><span>Canada Disability Benefit</span><span>Up to <span class="amt">$204.20</span> a month</span></li>
-          <li data-needs="rdsp"><span>Canada Disability Savings Grant</span><span>Up to <span class="amt">$70,000</span> deposited into your RDSP</span></li>
-          <li data-needs="rdsp bond"><span>Canada Disability Savings Bond</span><span>Up to <span class="amt">$20,000</span> deposited into your RDSP</span></li>
-          <li><span>Refund from the CRA</span><span>Up to <span class="amt">$40,000</span>, for up to 10 past tax years</span></li>
-          <li><span>Disability amount</span><span><span class="amt">$10,341</span> a year on your tax return (2026)</span></li>
+        <div class="ap-text"><p id="gets-intro">After qualifying for the <strong>Disability Tax Credit</strong>, you may be eligible to receive each of the following:</p></div>
+        <ul class="facts" id="gets">
+          <li data-needs="age"><b>Canada Disability Benefit:</b> Up to $204.20 a month</li>
+          <li data-needs="rdsp"><b>Canada Disability Savings Grant:</b> Up to $70,000 deposited into your RDSP</li>
+          <li data-needs="rdsp bond"><b>Canada Disability Savings Bond:</b> Up to $20,000 deposited into your RDSP</li>
+          <li><b>Refund from the CRA:</b> Up to $40,000, for up to 10 past tax years</li>
+          <li><b>Disability amount:</b> $10,341 a year on your tax return (2026)</li>
         </ul>
+      </div>
+    </section>
 
-        <h2>Schedule your DTC Application Review session</h2>
-        <ul class="call-list">
-          <li>Your Benefits Specialist will go through each benefits program with you to make sure you are receiving all of your government entitlements.</li>
-          <li>They will walk you through the DTC application process, show you the options you have when applying, and answer any of your questions.</li>
-          <li>If needed, your Benefits Specialist will assist you in applying for the <strong>Disability Tax Credit</strong>.</li>
-          <li>There are no fees to speak with a Benefits Specialist.</li>
-        </ul>
+    <section class="section process">
+      <div class="wrap">
+        <h2 id="form-title">Determine if you should apply for the DTC</h2>
+        <div class="ap-book" id="ap-book">
+          <div class="next-in">
+            <form class="quiz-box" id="form1" novalidate>
+              <div class="quiz-q" id="prov-q">
+                <h2 class="sec-title">Province of residence</h2>
+                <label for="province">Which <strong>province or territory</strong> do you live in?</label>
+                <select class="select" id="province">
+                  <option value="">Select your province or territory…</option>
+                  <option>Alberta</option><option>British Columbia</option><option>Manitoba</option><option>New Brunswick</option><option>Newfoundland and Labrador</option><option>Nova Scotia</option><option>Ontario</option><option>Prince Edward Island</option><option>Quebec</option><option>Saskatchewan</option><option>Northwest Territories</option><option>Nunavut</option><option>Yukon</option>
+                </select>
+              </div>
+              <div id="ap-qs">
+              <!-- Qualifying questions from the CRA's DTC rules (canada.ca, Who is eligible, checked 2026-12-23). -->
+              <div class="quiz-q">
+                <p class="q" id="q-who-label">Who are you checking for?</p>
+                <div class="quiz-options" id="q-who" role="group" aria-labelledby="q-who-label">
+                  <button type="button" class="quiz-opt" data-value="me" aria-pressed="false">Myself</button>
+                  <button type="button" class="quiz-opt" data-value="child" aria-pressed="false">My child</button>
+                  <button type="button" class="quiz-opt" data-value="other" aria-pressed="false">Someone else</button>
+                </div>
+              </div>
+              <div class="quiz-q">
+                <p class="q" id="q-long-label"><span class="w-do">Do</span> <span class="w-who">you</span> have a <strong>medical condition</strong> that has lasted, or is expected to last, for <strong>at least 12 months in a row</strong>?</p>
+                <div class="quiz-options" id="q-long" role="group" aria-labelledby="q-long-label">
+                  <button type="button" class="quiz-opt" data-value="yes" aria-pressed="false">Yes</button>
+                  <button type="button" class="quiz-opt" data-value="no" aria-pressed="false">No</button>
+                </div>
+              </div>
+              <div class="quiz-q">
+                <p class="q" id="q-mark-label">Because of this condition, <span class="w-is">are</span> <span class="w-who">you</span> <strong>unable</strong> to do any of the following, or does it take <span class="w-obj">you</span> <strong>at least 3 times longer</strong> than someone of a similar age, even with therapy, medication or devices?</p>
+                <ul class="ap-list" style="margin:.2rem 0 .9rem">
+                  <li>Walking</li><li>Dressing</li><li>Feeding</li><li>Speaking</li><li>Hearing</li><li>Vision</li>
+                  <li>Eliminating (bowel or bladder functions)</li><li>Mental functions needed for everyday life</li>
+                </ul>
+                <div class="quiz-options" id="q-mark" role="group" aria-labelledby="q-mark-label">
+                  <button type="button" class="quiz-opt" data-value="yes" aria-pressed="false">Yes</button>
+                  <button type="button" class="quiz-opt" data-value="no" aria-pressed="false">No</button>
+                </div>
+              </div>
+              <div class="quiz-q">
+                <p class="q" id="q-time-label">Is this the case <strong>all or almost all of the time</strong>?</p>
+                <div class="quiz-options" id="q-time" role="group" aria-labelledby="q-time-label">
+                  <button type="button" class="quiz-opt" data-value="yes" aria-pressed="false">Yes</button>
+                  <button type="button" class="quiz-opt" data-value="no" aria-pressed="false">No</button>
+                </div>
+              </div>
+              <div class="quiz-q">
+                <p class="q" id="q-lst-label"><span class="w-do">Do</span> <span class="w-who">you</span> receive <strong>life-sustaining therapy</strong> to support a vital function?</p>
+                <div class="quiz-options" id="q-lst" role="group" aria-labelledby="q-lst-label">
+                  <button type="button" class="quiz-opt" data-value="yes" aria-pressed="false">Yes</button>
+                  <button type="button" class="quiz-opt" data-value="no" aria-pressed="false">No</button>
+                </div>
+              </div>
+              <div class="quiz-actions">
+                <p class="req-error" id="el-err" role="alert" hidden>Please answer all of the questions before proceeding.</p>
+                <button class="btn btn-wide" type="button" id="el-check">Check <span aria-hidden="true">&rarr;</span></button>
+              </div>
+              </div>
 
-        <div class="apply-go"><a class="btn btn-wide" href="/apply-for-the-dtc/schedule/">Schedule Your DTC Application Review Session</a></div>
+              <div class="next" id="el-result"><div class="next-in"><div class="el-out" id="el-out" tabindex="-1"></div></div></div>
+
+              <div class="next" id="ap-info"><div class="next-in"><div class="ap-info-body">
+              <div class="quiz-q">
+                <h2 class="sec-title">Begin the application process</h2>
+                <div class="field"><label for="first-name">First name</label><input class="text-in" type="text" id="first-name" autocomplete="given-name"></div>
+                <div class="field"><label for="last-name">Last name</label><input class="text-in" type="text" id="last-name" autocomplete="family-name"></div>
+                <div class="field"><label for="email">Email address</label><input class="text-in" type="email" id="email" autocomplete="email"><p class="field-err" id="email-err" hidden>Please enter a valid email address.</p></div>
+                <div class="field"><label for="phone">Phone number</label><input class="text-in" type="tel" id="phone" autocomplete="tel"><p class="field-err" id="phone-err" hidden>Please enter a 10-digit phone number.</p></div>
+                <input type="text" id="hp-website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+              </div>
+              <div class="quiz-actions">
+                <p class="req-error" id="req-error" role="alert" hidden>Please complete all of the required fields before continuing.</p>
+                <button class="btn btn-wide" type="submit" id="continue">Continue <span aria-hidden="true">&rarr;</span></button>
+              </div>
+              <div class="next" id="next">
+                <div class="next-in">
+                  <div class="next-body">
+                    <h2 class="sec-title" id="next-title" tabindex="-1">Schedule your DTC Application Review session</h2>
+                    <div id="sched-text">
+                    <p>Your next step is to schedule your DTC Application Review session, where a Benefits Specialist will review the program with you and explain how to apply, while helping you give your application the best possible chance of being approved.</p>
+                    <p>A typical session takes approximately 15 minutes and is conducted over Zoom, allowing your Benefits Specialist to share their screen and guide you through the process.</p>
+                    <ul class="ap-list" style="margin:.2rem 0 1rem">
+                      <li>Your Benefits Specialist will go through each benefits program with you to make sure you are receiving all of your government entitlements.</li>
+                      <li>They will walk you through the DTC application process, show you the options you have when applying, and answer any of your questions.</li>
+                      <li>If needed, your Benefits Specialist will assist you in applying for the <strong>Disability Tax Credit</strong>.</li>
+                      <li>There are no fees to speak with a Benefits Specialist.</li>
+                    </ul>
+                    <p id="choose-time">From the calendar below, please choose a <strong>day</strong> and <strong>time</strong> that works best for you.</p>
+                    </div>
+                    <div class="no-time" id="no-time">
+                      <p><button type="button" class="no-time-link" id="no-time-open">Click here if none of the available times work for you.</button></p>
+                      <div class="nt-form" id="nt-form" hidden>
+                        <p>No problem. Choose a <strong>day</strong> and <strong>time</strong> that works best for you, and your Benefits Specialist will contact you to arrange your DTC Application Review session.</p>
+                        <div class="field"><label for="nt-day">Day</label><select class="select" id="nt-day"></select></div>
+                        <div class="field"><label for="nt-time">Time</label><select class="select" id="nt-time"></select></div>
+                        <p class="nt-tz" id="nt-tz"></p>
+                        <p>We will do our best to accommodate the day and time you choose. You will receive an email confirming your time, or offering another time if it is not available.</p>
+                        <p class="req-error" id="nt-error" role="alert" hidden></p>
+                        <button type="button" class="btn btn-wide" id="nt-send">Send my preferred time</button>
+                      </div>
+                      <div class="nt-done" id="nt-done" hidden tabindex="-1">
+                        <h3>Your preferred time has been sent</h3>
+                        <p id="nt-done-text"></p>
+                      </div>
+                    </div>
+          <div class="bk" id="bk">
+            <div class="bk-main" id="bk-main">
+              <div class="bk-cal">
+                <div class="bk-month">
+                  <button type="button" class="bk-nav" id="bk-prev" aria-label="Previous month">&lsaquo;</button>
+                  <h3 id="bk-mtitle" aria-live="polite"></h3>
+                  <button type="button" class="bk-nav" id="bk-next" aria-label="Next month">&rsaquo;</button>
+                </div>
+                <div class="bk-week" aria-hidden="true"><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div>
+                <div class="bk-days" id="bk-days"></div>
+                <div class="bk-tz">
+                  <label for="bk-tz">Times are shown in:</label>
+                  <select class="select" id="bk-tz"></select>
+                </div>
+              </div>
+              <div class="bk-acc" id="bk-acc"><div class="bk-times" id="bk-times" aria-live="polite"></div></div>
+            </div>
+            <div class="bk-done" id="bk-done" tabindex="-1" hidden>
+              <div class="bk-check"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+              <h3>Your session is booked</h3>
+              <p class="bk-what">DTC Application Review session</p>
+              <ul class="bk-facts">
+                <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span id="bk-d-date"></span></li>
+                <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span id="bk-d-time"></span></li>
+                <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="M16 10l6-3v10l-6-3z"/></svg><span>Zoom, with your Benefits Specialist</span></li>
+              </ul>
+              <p class="bk-sent">We have sent the details, the Zoom link and a calendar invite to <strong id="bk-d-email"></strong>.</p>
+              <p><a class="bk-again" id="bk-page" href="#">View or change your session</a></p><p class="bk-home"><a class="btn" href="https://www.rdspcanada.ca/" target="_top">Return to the home page</a></p>
+            </div>
+          </div>
+                    
+                    <p class="bk-empty" id="bk-error" role="alert" hidden></p>
+                  </div>
+                </div>
+              </div>
+              </div></div></div>
+            </form>
+          </div>
+        </div>
       </div>
     </section>
   </main>
@@ -166,12 +502,10 @@
     })();
   </script>
   <script>
-    // Coming from the assessment, the link says whether the Canada Disability Benefit (?age=),
-    // the RDSP grant (?rdsp=) and the bond (?bond=) would apply; a "no" hides the benefit.
-    // Without those (any other way here), every benefit is shown.
+    // Coming from the assessment, the link says whether the Canada Disability Benefit (?age=), the RDSP grant (?rdsp=)
+    // and the bond (?bond=) would apply; a "no" hides the benefit. Without those, every benefit is shown.
     (function () {
-      var q = new URLSearchParams(window.assessmentParams || ''); // saved in the head before the address was cleaned
-      // Arriving from the assessment tool (?age= ?rdsp= ?bond=): the list is specific to this person.
+      var q = new URLSearchParams(window.assessmentParams || '');
       if (q.has('age') || q.has('rdsp') || q.has('bond')) {
         document.getElementById('gets-h').textContent = 'What qualifying means for you';
         document.getElementById('gets-intro').innerHTML = 'After qualifying for the <strong>Disability Tax Credit</strong>, you will be eligible to receive each of the following:';
@@ -179,6 +513,292 @@
       document.querySelectorAll('#gets [data-needs]').forEach(function (li) {
         li.hidden = li.getAttribute('data-needs').split(' ').some(function (k) { return q.get(k) === 'no'; });
       });
+    })();
+  </script>
+  <script>
+    (function () {
+      var q = new URLSearchParams(window.assessmentParams || '');
+      if (!(q.has('age') || q.has('rdsp') || q.has('bond') || q.has('prov'))) return;
+      document.getElementById('ap-qs').remove(); document.getElementById('el-result').remove();
+      var t = document.querySelector('#ap-info .sec-title'); if (t) t.remove();
+      document.getElementById('form-title').textContent = 'Begin the application process';
+      document.querySelector('#prov-q .sec-title').remove();
+      document.getElementById('ap-info').classList.add('open');
+    })();
+  </script>
+  <script>
+    // Apply for the DTC (2026-12-23): the eligibility check (CRA rules), then their details, then Continue opens our
+    // own calendar underneath, the same way as the CESP and Advantage Plus pages. The server saves the entry and books.
+    (function () {
+      var SERVER = 'https://access.rdspcanada.ca';
+      function $(id) { return document.getElementById(id); }
+      function track(n) { if (window.plausible) plausible(n); }
+      var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var go = function (el) { setTimeout(function () { el.scrollIntoView({ block: 'start', behavior: still ? 'auto' : 'smooth' }); }, still ? 0 : 450); };
+      var prov = $('province'), res = $('el-result'), out = $('el-out'), info = $('ap-info'), next = $('next');
+      var CHECK = !!$('el-check');
+      // Province from the assessment tool (?prov=ON), when it knows it.
+      var CODES = { AB: 'Alberta', BC: 'British Columbia', MB: 'Manitoba', NB: 'New Brunswick', NL: 'Newfoundland and Labrador', NS: 'Nova Scotia', ON: 'Ontario', PE: 'Prince Edward Island', QC: 'Quebec', SK: 'Saskatchewan', NT: 'Northwest Territories', NU: 'Nunavut', YT: 'Yukon' };
+      var q = new URLSearchParams(window.assessmentParams || location.search);
+      if (CODES[q.get('prov')]) prov.value = CODES[q.get('prov')];
+      var saved = null; // { id, bookToken } once their details are saved
+      function show(el, on) { if (el) el.classList.toggle('open', on); }
+      function closeBelow() { if (saved) return; show(res, false); if (CHECK) show(info, false); next.classList.remove('open'); }
+      function yn(id) { var b = document.querySelector('#' + id + ' .quiz-opt[aria-pressed="true"]'); return b ? b.dataset.value : ''; }
+      document.querySelectorAll('.quiz-options').forEach(function (g) {
+        g.addEventListener('click', function (e) {
+          var b = e.target.closest('.quiz-opt'); if (!b) return;
+          g.querySelectorAll('.quiz-opt').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+          closeBelow(); g.classList.remove('bad'); g.closest('.quiz-q').classList.remove('missing');
+        });
+      });
+      prov.addEventListener('change', function () { closeBelow(); prov.classList.remove('bad'); prov.closest('.quiz-q').classList.remove('missing'); });
+      if (CHECK) {
+        // The questions follow whoever they are checking for.
+        var W = { me: ['Do', 'you', 'are', 'you'], child: ['Does', 'your child', 'is', 'them'], other: ['Does', 'this person', 'is', 'them'] };
+        var words = function () {
+          var w = W[yn('q-who')] || W.me;
+          document.querySelectorAll('.w-do').forEach(function (e) { e.textContent = w[0]; });
+          document.querySelectorAll('.w-who').forEach(function (e) { e.textContent = w[1]; });
+          document.querySelectorAll('.w-is').forEach(function (e) { e.textContent = w[2]; });
+          document.querySelectorAll('.w-obj').forEach(function (e) { e.textContent = w[3]; });
+        };
+        $('q-who').addEventListener('click', function () { setTimeout(words, 0); });
+        var QS = ['q-who', 'q-long', 'q-mark', 'q-time', 'q-lst'];
+        $('el-check').addEventListener('click', function () {
+          var bad = [];
+          if (!prov.value) bad.push(prov);
+          QS.forEach(function (id) { if (!yn(id)) bad.push($(id)); });
+          bad.forEach(function (el) { el.classList.add('bad'); el.closest('.quiz-q').classList.add('missing'); });
+          $('el-err').hidden = !bad.length;
+          if (bad.length) { bad[0].closest('.quiz-q').scrollIntoView({ block: 'center', behavior: still ? 'auto' : 'smooth' }); return; }
+          // Worth applying: a condition of 12 months or more, and either a marked restriction (unable, or 3 times
+          // longer) all or almost all of the time, or life-sustaining therapy (canada.ca, Who is eligible).
+          var worth = yn('q-long') === 'yes' && ((yn('q-mark') === 'yes' && yn('q-time') === 'yes') || yn('q-lst') === 'yes');
+          var html = '<h2 class="sec-title">Your result</h2>';
+          if (worth) html += '<p class="kid-line">Based on your answers, it may be worthwhile to apply for the <strong>Disability Tax Credit</strong>. Final eligibility is decided by the Canada Revenue Agency.</p>';
+          else html += '<p class="kid-line">Based on your answers, the condition may not meet the requirements for the <strong>Disability Tax Credit</strong>. To qualify, a person must have a severe and prolonged impairment that has lasted, or is expected to last, for at least 12 months in a row.</p>' +
+            '<a class="btn btn-wide" style="margin-top:1.25rem" href="https://www.rdspcanada.ca/">Return to the home page</a>';
+          out.innerHTML = html; show(res, true); show(info, worth);
+          track(worth ? 'DTC Check Worthwhile' : 'DTC Check Not Worthwhile');
+          go(res);
+        });
+      }
+      function answers() {
+        if (!CHECK) return {};
+        var t = { yes: 'Yes', no: 'No', me: 'Myself', child: 'My child', other: 'Someone else' };
+        return { 'Checking for': t[yn('q-who')], 'Twelve months': t[yn('q-long')], 'Markedly restricted': t[yn('q-mark')], 'All of the time': t[yn('q-time')], 'Life-sustaining therapy': t[yn('q-lst')] };
+      }
+      $('form1').addEventListener('submit', function (e) {
+        e.preventDefault();
+        if (saved) return;
+        var bad = [];
+        if (!prov.value) bad.push(prov);
+        ['first-name', 'last-name'].forEach(function (id) { if (!$(id).value.trim()) bad.push($(id)); });
+        var em = !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test($('email').value.trim()), ph = $('phone').value.replace(/\D/g, '').length < 10;
+        if (em) bad.push($('email')); if (ph) bad.push($('phone'));
+        $('email-err').hidden = !em; $('phone-err').hidden = !ph;
+        ['first-name', 'last-name', 'email', 'phone'].forEach(function (id) { $(id).classList.toggle('bad', bad.indexOf($(id)) >= 0); });
+        prov.classList.toggle('bad', !prov.value); prov.closest('.quiz-q').classList.toggle('missing', !prov.value);
+        $('req-error').hidden = !bad.length;
+        if (bad.length) { bad[0].focus(); return; }
+        var btn = $('continue'); btn.disabled = true; btn.firstChild.nodeValue = 'One moment... ';
+        fetch(SERVER + '/dtc-application', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({
+          firstName: $('first-name').value.trim(), lastName: $('last-name').value.trim(), email: $('email').value.trim(), phone: $('phone').value.trim(),
+          province: prov.value, answers: answers(), website: $('hp-website').value }) })
+          .then(function (r) { return r.json(); })
+          .then(function (d) {
+            if (!d.success || !d.id) throw new Error('not saved');
+            saved = { id: d.id, bookToken: d.bookToken };
+            track('DTC Application Begun');
+            // Their details are saved: the fields stay on screen but can no longer be changed.
+            document.querySelectorAll('#form1 input, #form1 select, #form1 .quiz-opt, #el-check').forEach(function (x) { x.disabled = true; });
+            btn.closest('.quiz-actions').hidden = true; // (the button's own display style would show it through [hidden])
+            window.CESPBooking.start(SERVER, d.id, d.bookToken, prov.value, $('email').value.trim());
+            next.classList.add('open');
+            $('next-title').focus({ preventScroll: true });
+            go(next);
+          })
+          .catch(function () {
+            btn.disabled = false; btn.firstChild.nodeValue = 'Continue ';
+            $('req-error').textContent = 'Your details could not be sent. Please check your connection and try again.'; $('req-error').hidden = false;
+          });
+      });
+      // Booked: the calendar shows the session; the "none of these times" link goes away.
+      window.onSessionBooked = function () { track('DTC Review Booked'); $('no-time').hidden = true; $('choose-time').hidden = true; };
+
+      // "None of these times work for me": a day and time from the times Todd works, added to their entry.
+      var day = $('nt-day'), time = $('nt-time'), byDay = {};
+      var tzName = ''; try { tzName = new Intl.DateTimeFormat('en-CA', { timeZoneName: 'long' }).formatToParts(new Date()).filter(function (p) { return p.type === 'timeZoneName'; })[0].value; } catch (x) {}
+      $('nt-tz').textContent = 'Times are shown in your time zone' + (tzName ? ' (' + tzName + ')' : '') + '.';
+      function ntErr(m) { $('nt-error').textContent = m; $('nt-error').hidden = !m; }
+      function fillTimes() {
+        var list = byDay[day.value] || [];
+        time.innerHTML = '<option value="">' + (list.length ? 'Choose a time' : 'Choose a day first') + '</option>' + list.map(function (s) {
+          return '<option value="' + s + '">' + new Date(s).toLocaleTimeString('en-CA', { hour: 'numeric', minute: '2-digit' }) + '</option>'; }).join('');
+        time.disabled = !list.length;
+      }
+      function loadTimes() {
+        day.disabled = true; time.disabled = true;
+        day.innerHTML = '<option value="">Loading times...</option>'; time.innerHTML = '<option value="">Choose a day first</option>';
+        return fetch(SERVER + '/available-times').then(function (r) { return r.json(); }).then(function (r) {
+          if (!r.success) throw new Error('no times');
+          byDay = {}; var order = [];
+          r.slots.forEach(function (s) { var d = new Date(s), k = d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate();
+            if (!byDay[k]) { byDay[k] = []; order.push([k, d]); } byDay[k].push(s); });
+          day.innerHTML = '<option value="">' + (order.length ? 'Choose a day' : 'No times available') + '</option>' + order.map(function (o) {
+            return '<option value="' + o[0] + '">' + o[1].toLocaleDateString('en-CA', { weekday: 'long', month: 'long', day: 'numeric' }) + '</option>'; }).join('');
+          day.disabled = !order.length;
+        }).catch(function () { day.innerHTML = '<option value="">Times could not be loaded</option>'; ntErr('The available times could not be loaded. Please check your connection and try again.'); });
+      }
+      day.addEventListener('change', function () { ntErr(''); fillTimes(); });
+      time.addEventListener('change', function () { ntErr(''); });
+      $('no-time-open').addEventListener('click', function () {
+        this.parentNode.hidden = true; $('nt-form').hidden = false; $('bk').hidden = true; $('choose-time').hidden = true;
+        loadTimes();
+      });
+      $('nt-send').addEventListener('click', function () {
+        if (!day.value) return ntErr('Please choose a day.');
+        if (!time.value) return ntErr('Please choose a time.');
+        var btn = this; btn.disabled = true; btn.textContent = 'Sending...';
+        var zone = ''; try { zone = Intl.DateTimeFormat().resolvedOptions().timeZone; } catch (x) {}
+        fetch(SERVER + '/own-request-time', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id: saved.id, bookToken: saved.bookToken, slot: time.value, tz: zone }) })
+          .then(function (r) { return r.json(); })
+          .then(function (r) {
+            if (r.taken) { ntErr('Sorry, that time was just taken. Please choose another time.'); btn.disabled = false; btn.textContent = 'Send my preferred time'; loadTimes(); return; }
+            if (!r.success) throw new Error('not saved');
+            track('DTC Time Requested');
+            var label = new Date(time.value).toLocaleString('en-CA', { weekday: 'long', month: 'long', day: 'numeric', hour: 'numeric', minute: '2-digit' });
+            $('nt-done-text').textContent = 'We will do our best to accommodate your selected day and time: ' + label.replace(/\.$/, '') + '. You will receive an email confirming your time, or offering another time if it is not available.';
+            $('nt-form').hidden = true; $('sched-text').hidden = true; var dn = $('nt-done'); dn.hidden = false; dn.focus();
+          })
+          .catch(function () { ntErr('Your preferred time could not be sent. Please try again.'); btn.disabled = false; btn.textContent = 'Send my preferred time'; });
+      });
+    })();
+  </script>
+  <script>
+    // The booking calendar: open times from the dashboard server (its Availability tab), shown in the
+    // client's province time. Confirm books the time and shows the session; the server sends the emails.
+    (function () {
+      var $ = function (id) { return document.getElementById(id); };
+      var MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+      var DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+      var fmts = {};
+      function parts(tz, ms) { var f = fmts[tz] || (fmts[tz] = new Intl.DateTimeFormat('en-CA', { timeZone: tz, hourCycle: 'h23', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' })); var o = {}; f.formatToParts(new Date(ms)).forEach(function (p) { o[p.type] = p.value; }); return o; }
+      function key(y, mo, d) { return y + '-' + String(mo + 1).padStart(2, '0') + '-' + String(d).padStart(2, '0'); }
+      function clock(m) { var h = Math.floor(m / 60) % 24, mm = m % 60; return (h % 12 || 12) + ':' + String(mm).padStart(2, '0') + (h < 12 ? ' a.m.' : ' p.m.'); }
+      function dayName(k) { var p = k.split('-'), dt = new Date(Date.UTC(+p[0], p[1] - 1, +p[2])); return DAYS[dt.getUTCDay()] + ', ' + MONTHS[dt.getUTCMonth()] + ' ' + dt.getUTCDate(); }
+
+      var tzSel = $('bk-tz'), daysEl = $('bk-days'), timesEl = $('bk-times'), title = $('bk-mtitle'), errEl = $('bk-error');
+      var phone = matchMedia('(max-width: 700px)'), acc = $('bk-acc');
+      var base, entry, token, email, len = 30, slots = [], tz = 'America/Toronto', byDay = {}, view, picked = null, chosen = null, busy = false, booked = false;
+      var todayK, firstK, lastK;
+      function zoneName() { return tzSel.options[tzSel.selectedIndex] ? tzSel.options[tzSel.selectedIndex].text.split(' (')[0] : ''; }
+      function bucket() {
+        byDay = {};
+        slots.forEach(function (ms) { var o = parts(tz, ms), k = o.year + '-' + o.month + '-' + o.day; (byDay[k] = byDay[k] || []).push({ ms: ms, m: (+o.hour % 24) * 60 + +o.minute }); });
+        var a = parts(tz, Date.now()); todayK = a.year + '-' + a.month + '-' + a.day;
+        var ks = Object.keys(byDay).sort(); firstK = ks[0]; lastK = ks[ks.length - 1];
+      }
+      function drawMonth() {
+        var y = view[0], mo = view[1];
+        title.textContent = MONTHS[mo] + ' ' + y;
+        var start = new Date(Date.UTC(y, mo, 1)).getUTCDay(), n = new Date(Date.UTC(y, mo + 1, 0)).getUTCDate(), html = '';
+        for (var i = 0; i < start; i++) html += '<span></span>';
+        for (var d = 1; d <= n; d++) {
+          var k = key(y, mo, d), cnt = (byDay[k] || []).length, today = k === todayK ? ' today' : '';
+          if (cnt) html += '<button type="button" class="bk-day' + today + '" data-k="' + k + '" aria-pressed="' + (k === picked) + '" aria-label="' + dayName(k) + ', ' + cnt + (cnt === 1 ? ' time' : ' times') + ' available">' + d + '</button>';
+          else html += '<span class="bk-day' + today + '" aria-hidden="true">' + d + '</span>';
+        }
+        daysEl.innerHTML = html;
+        var lo = Math.min(+firstK.slice(0, 4) * 12 + (firstK.slice(5, 7) - 1), +todayK.slice(0, 4) * 12 + (todayK.slice(5, 7) - 1));
+        $('bk-prev').disabled = y * 12 + mo <= lo;
+        $('bk-next').disabled = y * 12 + mo >= +lastK.slice(0, 4) * 12 + (lastK.slice(5, 7) - 1);
+      }
+      function drawTimes() {
+        if (!picked || !byDay[picked]) { timesEl.innerHTML = '<p class="bk-empty">Choose a day to see the available times.</p>'; return; }
+        timesEl.innerHTML = '<h3>' + dayName(picked) + '</h3><p class="bk-sub">' + len + '-minute session on Zoom. Choose a time, then press <strong>Confirm</strong> to book it.</p><div class="bk-list">' +
+          byDay[picked].map(function (s) {
+            var on = chosen === s.ms;
+            return '<div class="bk-row' + (on ? ' on' : '') + '"><button type="button" class="bk-time" data-ms="' + s.ms + '" aria-pressed="' + on + '">' + clock(s.m) + '</button>' +
+              (on ? '<button type="button" class="bk-go" data-ms="' + s.ms + '"' + (busy ? ' disabled' : '') + '>' + (busy ? 'Booking...' : 'Confirm') + '</button>' : '') + '</div>';
+          }).join('') + '</div>';
+      }
+      function pick(k) {
+        picked = k; chosen = null; drawMonth(); drawTimes();
+        if (phone.matches) { acc.classList.add('open'); $('bk').scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }
+      }
+      function refresh(keepDay) {
+        if (!slots.length) {
+          $('bk-main').hidden = true;
+          showError('There are no times available right now. Please check back soon, or contact us and we will arrange a time with you.');
+          return;
+        }
+        $('bk-main').hidden = false;
+        bucket();
+        if (!keepDay || !byDay[picked]) picked = phone.matches ? null : firstK;
+        if (!picked) acc.classList.remove('open');
+        var v = picked || firstK; chosen = null; view = [+v.slice(0, 4), v.slice(5, 7) - 1];
+        drawMonth(); drawTimes();
+      }
+      function showError(t) { errEl.textContent = t; errEl.hidden = !t; }
+      function load(keepDay) {
+        return fetch(base + '/booking/times?program=dtc&province=' + encodeURIComponent(window.CESPBooking.province))
+          .then(function (r) { return r.json(); })
+          .then(function (j) {
+            if (!j.ok) throw new Error('times');
+            len = j.minutes || 30;
+            if (!tzSel.options.length) { tzSel.innerHTML = j.zones.map(function (z) { return '<option value="' + z[0] + '">' + z[1] + '</option>'; }).join(''); tz = tzSel.value = j.zone; }
+            slots = j.slots.map(Date.parse); showError(''); refresh(keepDay);
+          })
+          .catch(function () { $('bk-main').hidden = true; showError('The calendar could not be loaded. Please refresh the page and try again.'); });
+      }
+
+      daysEl.addEventListener('click', function (e) { var b = e.target.closest('button[data-k]'); if (b) pick(b.dataset.k); });
+      timesEl.addEventListener('click', function (e) {
+        if (busy) return;
+        var go = e.target.closest('.bk-go'); if (go) { book(+go.dataset.ms); return; }
+        var b = e.target.closest('.bk-time'); if (!b) return;
+        chosen = +b.dataset.ms === chosen ? null : +b.dataset.ms; drawTimes();
+        var c = timesEl.querySelector('.bk-go'); if (c) c.focus();
+      });
+      $('bk-prev').addEventListener('click', function () { view = view[1] ? [view[0], view[1] - 1] : [view[0] - 1, 11]; drawMonth(); });
+      $('bk-next').addEventListener('click', function () { view = view[1] < 11 ? [view[0], view[1] + 1] : [view[0] + 1, 0]; drawMonth(); });
+      tzSel.addEventListener('change', function () { tz = tzSel.value; refresh(true); });
+
+      function book(ms) {
+        busy = true; showError(''); drawTimes();
+        fetch(base + '/booking/book', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ program: 'dtc', entry: entry, token: token, slot: new Date(ms).toISOString(), tz: tz }) })
+          .then(function (r) { return r.json(); })
+          .then(function (j) {
+            busy = false;
+            if (j.ok || j.already) { done(j.ok ? ms : null, j.page); return; }
+            if (j.taken) { showError('Sorry, that time was just taken. Please choose another time.'); load(true); return; }
+            throw new Error('not booked');
+          })
+          .catch(function () { busy = false; drawTimes(); showError('Your session could not be booked. Please try again.'); });
+      }
+      function done(ms, page) {
+        booked = true;
+        if (ms) {
+          var o = parts(tz, ms), k = o.year + '-' + o.month + '-' + o.day, m = (+o.hour % 24) * 60 + +o.minute;
+          $('bk-d-date').textContent = dayName(k) + ', ' + o.year;
+          $('bk-d-time').textContent = clock(m) + ' to ' + clock(m + len) + ' (' + zoneName() + ')';
+        }
+        $('bk-d-email').textContent = email || 'your email address';
+        $('bk-page').href = page;
+        $('bk-main').hidden = true;
+        var d = $('bk-done'); d.hidden = false; d.focus();
+        if (window.onSessionBooked) window.onSessionBooked();
+      }
+      // Called by the form once the answers are saved.
+      window.CESPBooking = {
+        province: 'Ontario',
+        start: function (b, id, tok, province, mail) {
+          base = b; entry = id; token = tok; email = mail; this.province = province || 'Ontario';
+          if (!booked) load(false);
+        }
+      };
     })();
   </script>
   <script src="../assets/quick-check.js" defer></script>
